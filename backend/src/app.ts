@@ -1,6 +1,7 @@
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import { errorHandler } from './middlewares/errorHandler';
+import { authRoutes } from './routes/authRoutes';
 
 export function createApp(): Application {
   const app = express();
@@ -12,8 +13,7 @@ export function createApp(): Application {
     res.status(200).json({ status: 'ok', message: 'API is running' });
   });
 
-  // Feature routes will be mounted here via TDD:
-  // app.use('/api/auth', authRoutes);
+  app.use('/api/auth', authRoutes);
   // app.use('/api/events', eventRoutes);
   // app.use('/api/bookings', bookingRoutes);
 
