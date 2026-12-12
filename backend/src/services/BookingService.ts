@@ -63,6 +63,10 @@ export class BookingService {
     return this.bookingRepository.findByUserId(userId);
   }
 
+  async getAllBookings(): Promise<BookingRecord[]> {
+    return this.bookingRepository.findAll();
+  }
+
   async cancelBooking(
     userId: string,
     bookingId: string

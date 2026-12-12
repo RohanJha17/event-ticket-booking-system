@@ -10,9 +10,16 @@ export interface PopulatedEventSummary {
   ticketPrice: number;
 }
 
+export interface PopulatedUserSummary {
+  id: string;
+  name: string;
+  email: string;
+}
+
 export interface BookingRecord {
   id: string;
   userId: string;
+  user?: PopulatedUserSummary;
   eventId: string;
   event?: PopulatedEventSummary;
   tickets: number;
@@ -34,5 +41,6 @@ export interface IBookingRepository {
   create(data: CreateBookingInput): Promise<BookingRecord>;
   findById(id: string): Promise<BookingRecord | null>;
   findByUserId(userId: string): Promise<BookingRecord[]>;
+  findAll(): Promise<BookingRecord[]>;
   markCancelled(id: string): Promise<BookingRecord | null>;
 }

@@ -42,6 +42,19 @@ export class BookingController {
     }
   };
 
+  getAllBookings = async (
+    _req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const bookings = await this.bookingService.getAllBookings();
+      res.status(200).json({ bookings });
+    } catch (err) {
+      next(err);
+    }
+  };
+
   cancel = async (
     req: AuthenticatedRequest,
     res: Response,

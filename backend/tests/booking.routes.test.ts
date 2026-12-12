@@ -14,6 +14,11 @@ describe('Booking API Routes', () => {
     email: 'user@example.com',
     role: 'user',
   });
+  const adminToken = signToken({
+    userId: 'admin-1',
+    email: 'admin@example.com',
+    role: 'admin',
+  });
 
   const futureDate = new Date(Date.now() + 86400000);
   const mockEventDoc = {
@@ -110,5 +115,26 @@ describe('Booking API Routes', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.booking.status).toBe('cancelled');
+  });
+
+  it('rejects non-admin GET /api/bookings with 403 and allows admin', async () => {
+    const forbiddenRes = await request(app)
+      .get('/api/bookings')
+      .set('Authorization', `Bearer ${userToken}`);
+    expect(forbiddenRes.status).toBe(403);
+
+    (BookingModel.find as jest.Mock).mockReturnValue({
+      populate: jest.fn().mockReturnValue({
+        populate: jest.fn().mockReturnValue({
+          sort: jest.fn().mockResolvedValue([mockBookingDoc]),
+        }),
+      }),
+    });
+
+    const okRes = await request(app)
+      .get('/api/bookings')
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(okRes.status).toBe(200);
+    expect(okRes.body.bookings).toHaveLength(1);
   });
 });

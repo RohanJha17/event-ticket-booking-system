@@ -43,6 +43,7 @@ describe('BookingService (Unit)', () => {
       create: jest.fn(),
       findById: jest.fn(),
       findByUserId: jest.fn(),
+      findAll: jest.fn(),
       markCancelled: jest.fn(),
     };
     mockEventRepo = {

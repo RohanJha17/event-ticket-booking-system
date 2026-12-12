@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { BookingController } from '../controllers/BookingController';
-import { authenticate } from '../middlewares/authMiddleware';
+import { authenticate, requireAdmin } from '../middlewares/authMiddleware';
 import { MongooseBookingRepository } from '../repositories/MongooseBookingRepository';
 import { MongooseEventRepository } from '../repositories/MongooseEventRepository';
 import { BookingService } from '../services/BookingService';
@@ -14,6 +14,7 @@ const router = Router();
 
 router.use(authenticate);
 
+router.get('/', requireAdmin, bookingController.getAllBookings);
 router.get('/me', bookingController.getMyBookings);
 router.post('/:id/cancel', bookingController.cancel);
 

@@ -4,6 +4,7 @@ import {
   CreateBookingInput,
   IBookingRepository,
   PopulatedEventSummary,
+  PopulatedUserSummary,
 } from './IBookingRepository';
 
 interface PopulatedEventDoc {
@@ -16,11 +17,26 @@ interface PopulatedEventDoc {
   ticketPrice: number;
 }
 
+interface PopulatedUserDoc {
+  _id: unknown;
+  name: string;
+  email: string;
+}
+
 function isPopulatedEvent(value: unknown): value is PopulatedEventDoc {
   return (
     typeof value === 'object' &&
     value !== null &&
     'eventCode' in value &&
+    'name' in value
+  );
+}
+
+function isPopulatedUser(value: unknown): value is PopulatedUserDoc {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'email' in value &&
     'name' in value
   );
 }
@@ -43,9 +59,23 @@ function toBookingRecord(doc: IBookingDocument): BookingRecord {
     };
   }
 
+  const rawUser = doc.user as unknown;
+  let userId = String(rawUser);
+  let userSummary: PopulatedUserSummary | undefined;
+
+  if (isPopulatedUser(rawUser)) {
+    userId = String(rawUser._id);
+    userSummary = {
+      id: String(rawUser._id),
+      name: rawUser.name,
+      email: rawUser.email,
+    };
+  }
+
   return {
     id: String(doc._id),
-    userId: String(doc.user),
+    userId,
+    ...(userSummary ? { user: userSummary } : {}),
     eventId,
     ...(eventSummary ? { event: eventSummary } : {}),
     tickets: doc.tickets,
@@ -76,6 +106,14 @@ export class MongooseBookingRepository implements IBookingRepository {
   async findByUserId(userId: string): Promise<BookingRecord[]> {
     const docs = await BookingModel.find({ user: userId })
       .populate('event')
+      .sort({ bookedAt: -1 });
+    return docs.map(toBookingRecord);
+  }
+
+  async findAll(): Promise<BookingRecord[]> {
+    const docs = await BookingModel.find()
+      .populate('event')
+      .populate('user', 'name email')
       .sort({ bookedAt: -1 });
     return docs.map(toBookingRecord);
   }
