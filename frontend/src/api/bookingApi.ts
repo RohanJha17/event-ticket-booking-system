@@ -24,9 +24,13 @@ export async function fetchAllBookings(): Promise<BookingItem[]> {
   return data.bookings;
 }
 
-export async function cancelBooking(bookingId: string): Promise<BookingItem> {
+export async function cancelBooking(
+  bookingId: string,
+  tickets?: number
+): Promise<BookingItem> {
   const { data } = await apiClient.post<{ booking: BookingItem }>(
-    `/bookings/${bookingId}/cancel`
+    `/bookings/${bookingId}/cancel`,
+    tickets !== undefined ? { tickets } : {}
   );
   return data.booking;
 }

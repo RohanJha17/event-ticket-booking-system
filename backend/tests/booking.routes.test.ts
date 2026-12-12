@@ -137,4 +137,33 @@ describe('Booking API Routes', () => {
     expect(okRes.status).toBe(200);
     expect(okRes.body.bookings).toHaveLength(1);
   });
+
+  it('supports partial cancellation via POST /api/bookings/:id/cancel with tickets body', async () => {
+    (BookingModel.findById as jest.Mock).mockResolvedValue({
+      ...mockBookingDoc,
+      tickets: 3,
+      totalPrice: 150,
+    });
+    (EventModel.findById as jest.Mock).mockResolvedValue(mockEventDoc);
+    (BookingModel.findByIdAndUpdate as jest.Mock).mockResolvedValue({
+      ...mockBookingDoc,
+      tickets: 2,
+      totalPrice: 100,
+      status: 'confirmed',
+    });
+    (EventModel.findByIdAndUpdate as jest.Mock).mockResolvedValue({
+      ...mockEventDoc,
+      seatsAvailable: 11,
+    });
+
+    const res = await request(app)
+      .post('/api/bookings/book-1/cancel')
+      .set('Authorization', `Bearer ${userToken}`)
+      .send({ tickets: 1 });
+
+    expect(res.status).toBe(200);
+    expect(res.body.booking.tickets).toBe(2);
+    expect(res.body.booking.totalPrice).toBe(100);
+    expect(res.body.booking.status).toBe('confirmed');
+  });
 });

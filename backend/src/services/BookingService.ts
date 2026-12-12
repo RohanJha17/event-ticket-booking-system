@@ -69,7 +69,8 @@ export class BookingService {
 
   async cancelBooking(
     userId: string,
-    bookingId: string
+    bookingId: string,
+    ticketsToCancel?: number
   ): Promise<BookingRecord> {
     const booking = await this.bookingRepository.findById(bookingId);
     if (!booking) {
@@ -84,6 +85,20 @@ export class BookingService {
       throw new AppError('Booking is already cancelled', 400);
     }
 
+    const cancelCount =
+      ticketsToCancel === undefined ? booking.tickets : ticketsToCancel;
+
+    if (
+      !Number.isInteger(cancelCount) ||
+      cancelCount < 1 ||
+      cancelCount > booking.tickets
+    ) {
+      throw new AppError(
+        `Tickets to cancel must be a whole number between 1 and ${booking.tickets}`,
+        400
+      );
+    }
+
     const event = await this.eventRepository.findById(booking.eventId);
     if (!event) {
       throw new AppError('Associated event not found', 404);
@@ -94,6 +109,24 @@ export class BookingService {
         'Cannot cancel booking after the event has started',
         400
       );
+    }
+
+    if (cancelCount < booking.tickets) {
+      const remainingTickets = booking.tickets - cancelCount;
+      const unitPrice = booking.totalPrice / booking.tickets;
+      const updatedTotalPrice = Math.round(unitPrice * remainingTickets * 100) / 100;
+
+      const updated = await this.bookingRepository.updateTicketsAndPrice(
+        bookingId,
+        remainingTickets,
+        updatedTotalPrice
+      );
+      if (!updated) {
+        throw new AppError('Booking not found', 404);
+      }
+
+      await this.eventRepository.incrementSeats(booking.eventId, cancelCount);
+      return updated;
     }
 
     const cancelled = await this.bookingRepository.markCancelled(bookingId);

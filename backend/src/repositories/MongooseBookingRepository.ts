@@ -118,6 +118,19 @@ export class MongooseBookingRepository implements IBookingRepository {
     return docs.map(toBookingRecord);
   }
 
+  async updateTicketsAndPrice(
+    id: string,
+    tickets: number,
+    totalPrice: number
+  ): Promise<BookingRecord | null> {
+    const doc = await BookingModel.findByIdAndUpdate(
+      id,
+      { tickets, totalPrice },
+      { new: true }
+    );
+    return doc ? toBookingRecord(doc) : null;
+  }
+
   async markCancelled(id: string): Promise<BookingRecord | null> {
     const doc = await BookingModel.findByIdAndUpdate(
       id,

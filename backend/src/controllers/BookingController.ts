@@ -64,9 +64,13 @@ export class BookingController {
       if (!req.user) {
         throw new AppError('Authentication required', 401);
       }
+      const rawTickets = req.body?.tickets;
+      const ticketsToCancel =
+        rawTickets !== undefined ? Number(rawTickets) : undefined;
       const booking = await this.bookingService.cancelBooking(
         req.user.userId,
-        String(req.params.id)
+        String(req.params.id),
+        ticketsToCancel
       );
       res.status(200).json({ booking });
     } catch (err) {

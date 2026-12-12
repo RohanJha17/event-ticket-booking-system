@@ -42,5 +42,10 @@ export interface IBookingRepository {
   findById(id: string): Promise<BookingRecord | null>;
   findByUserId(userId: string): Promise<BookingRecord[]>;
   findAll(): Promise<BookingRecord[]>;
+  updateTicketsAndPrice(
+    id: string,
+    tickets: number,
+    totalPrice: number
+  ): Promise<BookingRecord | null>;
   markCancelled(id: string): Promise<BookingRecord | null>;
 }

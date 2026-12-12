@@ -44,6 +44,7 @@ describe('BookingService (Unit)', () => {
       findById: jest.fn(),
       findByUserId: jest.fn(),
       findAll: jest.fn(),
+      updateTicketsAndPrice: jest.fn(),
       markCancelled: jest.fn(),
     };
     mockEventRepo = {
@@ -194,6 +195,48 @@ describe('BookingService (Unit)', () => {
 
       await expect(
         bookingService.cancelBooking('user-1', 'book-1')
+      ).rejects.toMatchObject({ statusCode: 400 });
+    });
+
+    it('supports partial cancellation when ticketsToCancel < booking.tickets', async () => {
+      const threeTicketBooking: BookingRecord = {
+        ...sampleBooking,
+        tickets: 3,
+        totalPrice: 150,
+      };
+      mockBookingRepo.findById.mockResolvedValue(threeTicketBooking);
+      mockEventRepo.findById.mockResolvedValue(sampleEvent);
+      mockBookingRepo.updateTicketsAndPrice.mockResolvedValue({
+        ...threeTicketBooking,
+        tickets: 2,
+        totalPrice: 100,
+      });
+      mockEventRepo.incrementSeats.mockResolvedValue({
+        ...sampleEvent,
+        seatsAvailable: 11,
+      });
+
+      const result = await bookingService.cancelBooking('user-1', 'book-1', 1);
+
+      expect(mockBookingRepo.updateTicketsAndPrice).toHaveBeenCalledWith(
+        'book-1',
+        2,
+        100
+      );
+      expect(mockEventRepo.incrementSeats).toHaveBeenCalledWith('evt-1', 1);
+      expect(result.status).toBe('confirmed');
+      expect(result.tickets).toBe(2);
+    });
+
+    it('throws 400 if ticketsToCancel exceeds booked tickets or is < 1', async () => {
+      mockBookingRepo.findById.mockResolvedValue(sampleBooking);
+      mockEventRepo.findById.mockResolvedValue(sampleEvent);
+
+      await expect(
+        bookingService.cancelBooking('user-1', 'book-1', 5)
+      ).rejects.toMatchObject({ statusCode: 400 });
+      await expect(
+        bookingService.cancelBooking('user-1', 'book-1', 0)
       ).rejects.toMatchObject({ statusCode: 400 });
     });
   });
