@@ -177,7 +177,11 @@ describe('EventService (Unit)', () => {
 
       const result = await eventService.addSeats('evt-1', 50);
 
-      expect(mockEventRepo.incrementSeats).toHaveBeenCalledWith('evt-1', 50);
+      expect(mockEventRepo.incrementSeats).toHaveBeenCalledWith(
+        'evt-1',
+        50,
+        true
+      );
       expect(result.seatsAvailable).toBe(100);
     });
 

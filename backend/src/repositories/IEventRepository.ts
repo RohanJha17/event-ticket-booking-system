@@ -7,6 +7,7 @@ export interface EventRecord {
   dateTime: Date;
   ticketPrice: number;
   seatsAvailable: number;
+  totalSeats?: number;
   createdAt: Date;
 }
 
@@ -48,7 +49,11 @@ export interface IEventRepository {
   create(data: CreateEventInput): Promise<EventRecord>;
   updateById(id: string, data: UpdateEventInput): Promise<EventRecord | null>;
   deleteById(id: string): Promise<boolean>;
-  incrementSeats(id: string, seats: number): Promise<EventRecord | null>;
+  incrementSeats(
+    id: string,
+    seats: number,
+    increaseTotal?: boolean
+  ): Promise<EventRecord | null>;
   decrementSeatsIfAvailable(
     id: string,
     tickets: number

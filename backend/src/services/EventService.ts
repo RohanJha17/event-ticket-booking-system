@@ -132,7 +132,7 @@ export class EventService {
       throw new AppError('Seats to add must be a whole number of at least 1', 400);
     }
 
-    const updated = await this.eventRepository.incrementSeats(id, seats);
+    const updated = await this.eventRepository.incrementSeats(id, seats, true);
     if (!updated) {
       throw new AppError('Event not found', 404);
     }

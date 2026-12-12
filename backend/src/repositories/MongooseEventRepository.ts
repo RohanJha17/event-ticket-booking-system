@@ -17,6 +17,7 @@ function toEventRecord(doc: IEventDocument): EventRecord {
     dateTime: doc.dateTime,
     ticketPrice: doc.ticketPrice,
     seatsAvailable: doc.seatsAvailable,
+    totalSeats: doc.totalSeats ?? doc.seatsAvailable,
     createdAt: doc.createdAt,
   };
 }
@@ -73,6 +74,7 @@ export class MongooseEventRepository implements IEventRepository {
   async create(data: CreateEventInput): Promise<EventRecord> {
     const doc = await EventModel.create({
       ...data,
+      totalSeats: data.seatsAvailable,
       eventCode: data.eventCode.trim().toUpperCase(),
       category: data.category.trim().toLowerCase(),
     });
@@ -103,10 +105,18 @@ export class MongooseEventRepository implements IEventRepository {
     return Boolean(deleted);
   }
 
-  async incrementSeats(id: string, seats: number): Promise<EventRecord | null> {
+  async incrementSeats(
+    id: string,
+    seats: number,
+    increaseTotal = false
+  ): Promise<EventRecord | null> {
+    const incPayload: Record<string, number> = { seatsAvailable: seats };
+    if (increaseTotal) {
+      incPayload.totalSeats = seats;
+    }
     const doc = await EventModel.findByIdAndUpdate(
       id,
-      { $inc: { seatsAvailable: seats } },
+      { $inc: incPayload },
       { new: true }
     );
     return doc ? toEventRecord(doc) : null;

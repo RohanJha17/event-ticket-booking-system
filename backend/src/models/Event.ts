@@ -8,6 +8,7 @@ export interface IEventDocument extends Document {
   dateTime: Date;
   ticketPrice: number;
   seatsAvailable: number;
+  totalSeats?: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -49,6 +50,10 @@ const eventSchema = new Schema<IEventDocument>(
     seatsAvailable: {
       type: Number,
       required: true,
+      min: 0,
+    },
+    totalSeats: {
+      type: Number,
       min: 0,
     },
   },
