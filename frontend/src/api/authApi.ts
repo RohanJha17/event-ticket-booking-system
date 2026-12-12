@@ -18,3 +18,14 @@ export async function loginUser(payload: {
   const { data } = await apiClient.post<AuthResponse>('/auth/login', payload);
   return data;
 }
+
+export async function changePassword(payload: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<{ message: string }> {
+  const { data } = await apiClient.put<{ message: string }>(
+    '/auth/password',
+    payload
+  );
+  return data;
+}

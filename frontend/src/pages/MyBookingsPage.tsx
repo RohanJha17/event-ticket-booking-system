@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { cancelBooking, fetchMyBookings } from '../api/bookingApi';
 import { BookingItem } from '../types';
 import { CancelBookingModal } from '../components/CancelBookingModal';
+import { Footer } from '../components/Footer';
 
 export function MyBookingsPage() {
   const [bookings, setBookings] = useState<BookingItem[]>([]);
@@ -192,9 +193,7 @@ export function MyBookingsPage() {
         )}
       </main>
 
-      <footer className="border-t border-[#2A2D2B] py-6 text-center text-xs text-[#92938D]">
-        © {new Date().getFullYear()} Tixora — Event Ticket Booking System
-      </footer>
+      <Footer />
 
       {bookingToCancel && (
         <CancelBookingModal

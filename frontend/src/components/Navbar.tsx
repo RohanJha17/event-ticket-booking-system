@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { TixoraLogo } from './TixoraLogo';
+import { ChangePasswordModal } from './ChangePasswordModal';
 
 export function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -9,6 +10,7 @@ export function Navbar() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -146,6 +148,16 @@ export function Navbar() {
                   )}
                   <button
                     type="button"
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      setShowPasswordModal(true);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl text-[#E8BD59] hover:bg-[#0B0D0C] font-medium transition"
+                  >
+                    Update Password
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleLogout}
                     className="w-full text-left px-3 py-2 rounded-xl text-rose-300 hover:bg-rose-500/15 font-semibold transition"
                   >
@@ -239,6 +251,9 @@ export function Navbar() {
             </button>
           </div>
         </div>
+      )}
+      {showPasswordModal && (
+        <ChangePasswordModal onClose={() => setShowPasswordModal(false)} />
       )}
     </nav>
   );

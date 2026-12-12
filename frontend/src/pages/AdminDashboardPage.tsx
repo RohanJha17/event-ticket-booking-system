@@ -12,6 +12,7 @@ import { BookingItem, EventItem } from '../types';
 import { EventFormModal } from '../components/EventFormModal';
 import { AddSeatsModal } from '../components/AddSeatsModal';
 import { CustomSelect } from '../components/CustomSelect';
+import { ChangePasswordModal } from '../components/ChangePasswordModal';
 
 type AdminTab = 'overview' | 'create' | 'events' | 'bookings' | 'account';
 
@@ -24,9 +25,10 @@ export function AdminDashboardPage() {
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
 
-  // Modals for Manage Events
+  // Modals for Manage Events & Account
   const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
   const [seatsEvent, setSeatsEvent] = useState<EventItem | null>(null);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [eventFilter, setEventFilter] = useState('');
 
   // Inline Create Event form state
@@ -425,7 +427,14 @@ export function AdminDashboardPage() {
                     type="datetime-local"
                     value={dateTime}
                     onChange={(e) => setDateTime(e.target.value)}
-                    className={inputClass}
+                    onClick={(e) => {
+                      try {
+                        e.currentTarget.showPicker?.();
+                      } catch {
+                        // Ignore if browser blocks showPicker
+                      }
+                    }}
+                    className={`${inputClass} cursor-pointer`}
                   />
                 </div>
 
@@ -686,6 +695,15 @@ export function AdminDashboardPage() {
                   </div>
                 </div>
               </div>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordModal(true)}
+                  className="px-5 py-2.5 rounded-full bg-[#E8BD59] hover:bg-[#F5D477] text-[#0B0D0C] text-sm font-semibold transition"
+                >
+                  Update Password
+                </button>
+              </div>
             </div>
           )}
         </main>
@@ -709,6 +727,10 @@ export function AdminDashboardPage() {
           onClose={() => setSeatsEvent(null)}
           onConfirm={handleAddSeats}
         />
+      )}
+
+      {showPasswordModal && (
+        <ChangePasswordModal onClose={() => setShowPasswordModal(false)} />
       )}
     </div>
   );

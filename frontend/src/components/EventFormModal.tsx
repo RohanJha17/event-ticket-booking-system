@@ -158,7 +158,14 @@ export function EventFormModal({
               type="datetime-local"
               value={dateTime}
               onChange={(e) => setDateTime(e.target.value)}
-              className={inputClass}
+              onClick={(e) => {
+                try {
+                  e.currentTarget.showPicker?.();
+                } catch {
+                  // Ignore if browser blocks showPicker
+                }
+              }}
+              className={`${inputClass} cursor-pointer`}
             />
           </div>
 

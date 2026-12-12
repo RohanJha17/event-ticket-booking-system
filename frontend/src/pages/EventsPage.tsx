@@ -4,6 +4,8 @@ import { bookTickets } from '../api/bookingApi';
 import { EventItem } from '../types';
 import { EventCard } from '../components/EventCard';
 import { BookingModal } from '../components/BookingModal';
+import { SectionHeader } from '../components/SectionHeader';
+import { Footer } from '../components/Footer';
 
 const CATEGORIES = ['all', 'concert', 'conference', 'sports', 'theatre'];
 
@@ -165,98 +167,19 @@ export function EventsPage() {
               </form>
             </div>
 
-            {/* Decorative Floating Tickets + Crowd Silhouette SVG */}
+            {/* Hero Concert & Floating Tickets Artwork */}
             <div className="lg:col-span-5 hidden sm:flex justify-center lg:justify-end">
-              <svg
-                viewBox="0 0 340 240"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-full max-w-[320px] h-auto"
-                aria-hidden="true"
-              >
-                {/* Sparkles */}
-                <circle cx="70" cy="48" r="2.5" fill="#F5D477" opacity="0.8" />
-                <circle cx="295" cy="42" r="3" fill="#E8BD59" opacity="0.9" />
-                <circle cx="312" cy="112" r="2" fill="#F5D477" opacity="0.7" />
-                <circle cx="48" cy="128" r="2" fill="#E8BD59" opacity="0.6" />
-
-                {/* Back Gold Ticket */}
-                <g transform="translate(86, 26) rotate(-14)">
-                  <rect
-                    x="0"
-                    y="0"
-                    width="170"
-                    height="82"
-                    rx="10"
-                    fill="#E8BD59"
-                  />
-                  <circle cx="0" cy="41" r="9" fill="#171A18" />
-                  <circle cx="170" cy="41" r="9" fill="#171A18" />
-                  <rect
-                    x="14"
-                    y="10"
-                    width="142"
-                    height="62"
-                    rx="6"
-                    stroke="#0B0D0C"
-                    strokeOpacity="0.25"
-                    strokeDasharray="4 3"
-                  />
-                  <text
-                    x="85"
-                    y="48"
-                    textAnchor="middle"
-                    fill="#0B0D0C"
-                    fontSize="18"
-                    fontWeight="800"
-                    letterSpacing="3"
-                  >
-                    VIP PASS
-                  </text>
-                </g>
-
-                {/* Front Coral-Red Ticket */}
-                <g transform="translate(115, 68) rotate(8)">
-                  <rect
-                    x="0"
-                    y="0"
-                    width="176"
-                    height="86"
-                    rx="10"
-                    fill="#E14D43"
-                  />
-                  <circle cx="0" cy="43" r="9" fill="#171A18" />
-                  <circle cx="176" cy="43" r="9" fill="#171A18" />
-                  <rect
-                    x="14"
-                    y="10"
-                    width="148"
-                    height="66"
-                    rx="6"
-                    stroke="#FFFFFF"
-                    strokeOpacity="0.35"
-                    strokeDasharray="4 3"
-                  />
-                  <text
-                    x="88"
-                    y="50"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="20"
-                    fontWeight="800"
-                    letterSpacing="3"
-                  >
-                    TICKET
-                  </text>
-                </g>
-
-                {/* Subtle Crowd Silhouette */}
-                <path
-                  d="M15 235 C35 200, 60 205, 78 235 C95 190, 125 195, 145 235 C168 180, 202 185, 224 235 C245 198, 275 202, 295 235 Z"
-                  fill="#0B0D0C"
-                  opacity="0.88"
-                />
-              </svg>
+              <img
+                src="/hero-illustration.jpg"
+                alt="Live Concert Crowd and VIP Tickets"
+                className="w-full max-w-[400px] h-auto rounded-3xl mix-blend-screen brightness-110 contrast-110 select-none"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 76% 74% at 50% 52%, black 42%, transparent 98%)',
+                  maskImage:
+                    'radial-gradient(ellipse 76% 74% at 50% 52%, black 42%, transparent 98%)',
+                }}
+              />
             </div>
           </div>
 
@@ -285,32 +208,38 @@ export function EventsPage() {
               placeholder="Max Price (₹)"
               className="px-3.5 py-2 rounded-xl bg-[#0B0D0C] border border-[#2A2D2B] text-[#F7F5EF] placeholder-[#92938D]/70 text-xs focus:outline-none focus:ring-1 focus:ring-[#E8BD59]"
             />
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              aria-label="Start date"
-              className="px-3 py-2 rounded-xl bg-[#0B0D0C] border border-[#2A2D2B] text-[#F7F5EF] text-xs"
-            />
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              aria-label="End date"
-              className="px-3 py-2 rounded-xl bg-[#0B0D0C] border border-[#2A2D2B] text-[#F7F5EF] text-xs"
-            />
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B0D0C] border border-[#2A2D2B]">
+              <span className="text-[11px] text-[#92938D] shrink-0">From</span>
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                aria-label="Start date"
+                className="w-full bg-transparent text-[#F7F5EF] text-xs focus:outline-none"
+              />
+            </div>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B0D0C] border border-[#2A2D2B]">
+              <span className="text-[11px] text-[#92938D] shrink-0">To</span>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                aria-label="End date"
+                className="w-full bg-transparent text-[#F7F5EF] text-xs focus:outline-none"
+              />
+            </div>
             <div className="flex items-center gap-2 justify-end">
               <button
                 type="button"
                 onClick={() => void handleSearch()}
-                className="px-4 py-2 rounded-xl bg-[#2A2D2B] hover:bg-[#3A3E3B] text-[#F7F5EF] text-xs font-semibold"
+                className="px-4 py-2 rounded-full border border-[#E8BD59]/50 text-[#E8BD59] hover:bg-[#E8BD59] hover:text-[#0B0D0C] text-xs font-semibold transition"
               >
                 Apply
               </button>
               <button
                 type="button"
                 onClick={() => void handleClearFilters()}
-                className="text-xs text-[#E8BD59] hover:underline px-2"
+                className="text-xs text-[#92938D] hover:text-[#F7F5EF] px-2 transition"
               >
                 Reset
               </button>
@@ -320,28 +249,30 @@ export function EventsPage() {
 
         {/* Category Pills + Events Header */}
         <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold text-[#F7F5EF]">
-              Upcoming Events
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setCategory(cat);
-                    void handleSearch(undefined, cat);
-                  }}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
-                    category === cat
-                      ? 'bg-[#E8BD59] text-[#0B0D0C]'
-                      : 'bg-[#171A18] border border-[#2A2D2B] text-[#92938D] hover:text-[#F7F5EF]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+          <SectionHeader
+            badge="01 — Live Lineup"
+            titleTop="Explore All"
+            titleAccent="upcoming events"
+            description="Curated concerts, conferences, sports, and theatre experiences ready to book."
+          />
+
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => {
+                  setCategory(cat);
+                  void handleSearch(undefined, cat);
+                }}
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
+                  category === cat
+                    ? 'bg-[#E8BD59] text-[#0B0D0C]'
+                    : 'bg-[#171A18] border border-[#2A2D2B] text-[#92938D] hover:text-[#F7F5EF]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
 
           {toast && (
@@ -387,14 +318,16 @@ export function EventsPage() {
           )}
         </section>
 
+        <hr className="border-[#2A2D2B]" />
+
         {/* 3-Step How It Works */}
-        <section className="space-y-6">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-[#F7F5EF]">How It Works</h2>
-            <p className="mt-1 text-sm text-[#92938D]">
-              Reserve your seat in three simple steps.
-            </p>
-          </div>
+        <section id="how-it-works" className="space-y-6">
+          <SectionHeader
+            badge="02 — Booking Flow"
+            titleTop="Simple Process"
+            titleAccent="how it works"
+            description="Reserve your seat in three effortless steps with instant confirmation."
+          />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
@@ -431,48 +364,67 @@ export function EventsPage() {
           </div>
         </section>
 
+        <hr className="border-[#2A2D2B]" />
+
         {/* Interactive FAQ Accordion */}
-        <section className="space-y-6">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-[#F7F5EF]">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-3">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left gap-4"
+        <section id="faq" className="space-y-6">
+          <SectionHeader
+            badge="03 — Support"
+            titleTop="Answers &"
+            titleAccent="frequently asked"
+            description="Everything you need to know about reservations, seat availability, and cancellations."
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              {FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl overflow-hidden"
                   >
-                    <span className="text-sm font-semibold text-[#F7F5EF]">
-                      {faq.q}
-                    </span>
-                    <span className="w-7 h-7 rounded-full bg-[#E8BD59] text-[#0B0D0C] font-bold flex items-center justify-center shrink-0 text-sm">
-                      {isOpen ? '−' : '+'}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-4 text-sm text-[#92938D] leading-relaxed border-t border-[#2A2D2B]/60 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-6 py-4 flex items-center justify-between text-left gap-4"
+                    >
+                      <span className="text-sm font-semibold text-[#F7F5EF]">
+                        {faq.q}
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#E8BD59] text-[#0B0D0C] font-bold flex items-center justify-center shrink-0 text-sm">
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-4 text-sm text-[#92938D] leading-relaxed border-t border-[#2A2D2B]/60 pt-3">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Decorative Golden Question Mark Illustration */}
+            <div className="lg:col-span-5 hidden lg:flex items-center justify-center relative">
+              <div
+                className="pointer-events-none absolute w-64 h-64 rounded-full opacity-20 blur-3xl"
+                style={{
+                  background:
+                    'radial-gradient(circle, #E8BD59 0%, rgba(232,189,89,0) 70%)',
+                }}
+              />
+              <img
+                src="/faq-illustration.jpg"
+                alt="Frequently Asked Questions Illustration"
+                className="relative z-10 max-h-56 w-auto object-contain rounded-2xl mix-blend-lighten select-none"
+              />
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[#2A2D2B] mt-12 py-6 text-center text-xs text-[#92938D]">
-        © {new Date().getFullYear()} Tixora — Event Ticket Booking System
-      </footer>
+      <Footer />
 
       {selectedEvent && (
         <BookingModal
