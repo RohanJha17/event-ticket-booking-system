@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginUser } from '../api/authApi';
 import { useAuth } from '../context/AuthContext';
 import { TixoraLogo } from '../components/TixoraLogo';
@@ -7,6 +7,8 @@ import { TixoraLogo } from '../components/TixoraLogo';
 export function LoginPage() {
   const { setAuth } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const notice = (location.state as { notice?: string } | null)?.notice;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -67,6 +69,11 @@ export function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {notice && (
+              <div className="text-xs text-[#E8BD59] bg-[#E8BD59]/10 border border-[#E8BD59]/30 rounded-xl px-3.5 py-2.5">
+                {notice}
+              </div>
+            )}
             <div>
               <label className="block text-xs font-semibold text-[#92938D] mb-1.5">
                 Email Address

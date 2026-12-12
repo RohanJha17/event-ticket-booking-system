@@ -6,6 +6,13 @@ export async function fetchUpcomingEvents(): Promise<EventItem[]> {
   return data.events;
 }
 
+export async function fetchPublicUpcomingEvents(): Promise<EventItem[]> {
+  const { data } = await apiClient.get<{ events: EventItem[] }>(
+    '/public/events'
+  );
+  return data.events;
+}
+
 export async function searchEvents(
   params: EventSearchParams
 ): Promise<EventItem[]> {
@@ -17,6 +24,22 @@ export async function searchEvents(
   });
   const { data } = await apiClient.get<{ events: EventItem[] }>(
     '/events/search',
+    { params: cleanParams }
+  );
+  return data.events;
+}
+
+export async function searchPublicEvents(
+  params: EventSearchParams
+): Promise<EventItem[]> {
+  const cleanParams: Record<string, string> = {};
+  Object.entries(params).forEach(([key, val]) => {
+    if (val !== undefined && val !== '') {
+      cleanParams[key] = val;
+    }
+  });
+  const { data } = await apiClient.get<{ events: EventItem[] }>(
+    '/public/events/search',
     { params: cleanParams }
   );
   return data.events;

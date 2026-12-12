@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
-import { fetchUpcomingEvents, searchEvents } from '../api/eventApi';
+import { useNavigate } from 'react-router-dom';
+import {
+  fetchPublicUpcomingEvents,
+  fetchUpcomingEvents,
+  searchEvents,
+  searchPublicEvents,
+} from '../api/eventApi';
 import { bookTickets } from '../api/bookingApi';
+import { useAuth } from '../context/AuthContext';
 import { EventItem } from '../types';
 import { EventCard } from '../components/EventCard';
 import { BookingModal } from '../components/BookingModal';
@@ -25,6 +32,8 @@ const FAQS = [
 ];
 
 export function EventsPage() {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -45,7 +54,9 @@ export function EventsPage() {
     setLoading(true);
     setError('');
     try {
-      const list = await fetchUpcomingEvents();
+      const list = isAuthenticated
+        ? await fetchUpcomingEvents()
+        : await fetchPublicUpcomingEvents();
       setEvents(list);
     } catch {
       setError('Failed to load upcoming events.');
@@ -56,7 +67,7 @@ export function EventsPage() {
 
   useEffect(() => {
     void loadUpcoming();
-  }, []);
+  }, [isAuthenticated]);
 
   const handleSearch = async (e?: React.FormEvent, nextCategory?: string) => {
     e?.preventDefault();
@@ -78,7 +89,7 @@ export function EventsPage() {
     setLoading(true);
     setError('');
     try {
-      const list = await searchEvents({
+      const filterPayload = {
         name: name || undefined,
         venue: venue || undefined,
         category: activeCat !== 'all' ? activeCat : undefined,
@@ -86,7 +97,10 @@ export function EventsPage() {
         maxPrice: maxPrice || undefined,
         startDate: startDate || undefined,
         endDate: endDate || undefined,
-      });
+      };
+      const list = isAuthenticated
+        ? await searchEvents(filterPayload)
+        : await searchPublicEvents(filterPayload);
       setEvents(list);
     } catch {
       setError('Failed to search events.');
@@ -331,7 +345,18 @@ export function EventsPage() {
                 <EventCard
                   key={evt.id}
                   event={evt}
-                  onBookClick={(e) => setSelectedEvent(e)}
+                  onBookClick={(e) => {
+                    if (!isAuthenticated) {
+                      navigate('/login', {
+                        state: {
+                          notice:
+                            'Please sign in or create an account to book tickets.',
+                        },
+                      });
+                      return;
+                    }
+                    setSelectedEvent(e);
+                  }}
                 />
               ))}
             </div>

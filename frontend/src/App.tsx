@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { AdminRoute, ProtectedRoute } from './components/RouteGuards';
 import { LoginPage } from './pages/LoginPage';
@@ -8,27 +8,15 @@ import { EventsPage } from './pages/EventsPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
-function HomeRedirect() {
-  const { isAuthenticated, isAdmin } = useAuth();
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return <Navigate to={isAdmin ? '/admin' : '/events'} replace />;
-}
-
 export default function App() {
   return (
     <AuthProvider>
       <Navbar />
       <Routes>
+        <Route path="/" element={<EventsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route
-          path="/events"
-          element={
-            <ProtectedRoute>
-              <EventsPage />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/events" element={<EventsPage />} />
         <Route
           path="/bookings"
           element={
@@ -45,7 +33,7 @@ export default function App() {
             </AdminRoute>
           }
         />
-        <Route path="*" element={<HomeRedirect />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AuthProvider>
   );

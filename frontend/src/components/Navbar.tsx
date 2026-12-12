@@ -26,7 +26,36 @@ export function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  if (!isAuthenticated) return null;
+  const onAuthPage =
+    location.pathname === '/login' || location.pathname === '/register';
+  if (onAuthPage) return null;
+
+  if (!isAuthenticated) {
+    return (
+      <nav className="bg-[#0B0D0C]/95 backdrop-blur border-b border-[#2A2D2B] sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <Link to="/events" className="flex items-center -ml-5">
+            <TixoraLogo size="sm" />
+          </Link>
+
+          <div className="flex items-center gap-3">
+            <Link
+              to="/login"
+              className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#171A18] hover:bg-[#2A2D2B] border border-[#2A2D2B] text-[#F7F5EF] transition"
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/register"
+              className="px-5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#E8BD59] to-[#F5D477] hover:brightness-105 text-[#0B0D0C] transition shadow-sm"
+            >
+              Get Started
+            </Link>
+          </div>
+        </div>
+      </nav>
+    );
+  }
 
   const handleLogout = () => {
     setDropdownOpen(false);
@@ -42,7 +71,8 @@ export function Navbar() {
   const onAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <nav className="bg-[#0B0D0C]/95 backdrop-blur border-b border-[#2A2D2B] sticky top-0 z-40">
+    <>
+      <nav className="bg-[#0B0D0C]/95 backdrop-blur border-b border-[#2A2D2B] sticky top-0 z-40">
       <div
         className={`${
           onAdminRoute ? 'max-w-7xl' : 'max-w-6xl'
@@ -252,9 +282,10 @@ export function Navbar() {
           </div>
         </div>
       )}
+      </nav>
       {showPasswordModal && (
         <ChangePasswordModal onClose={() => setShowPasswordModal(false)} />
       )}
-    </nav>
+    </>
   );
 }
