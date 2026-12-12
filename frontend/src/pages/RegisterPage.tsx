@@ -105,7 +105,7 @@ export function RegisterPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Alice Sharma"
+                  placeholder="Alice Johnson"
                   className={iconInputClass}
                 />
               </div>
