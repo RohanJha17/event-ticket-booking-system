@@ -134,6 +134,13 @@ export function AdminDashboardPage() {
 
   const totalSeats = events.reduce((sum, e) => sum + e.seatsAvailable, 0);
   const confirmedBookings = bookings.filter((b) => b.status === 'confirmed');
+  const totalTicketsBooked = confirmedBookings.reduce(
+    (sum, b) => sum + b.tickets,
+    0
+  );
+  const bookedEventsCount = new Set(
+    confirmedBookings.map((b) => b.eventId)
+  ).size;
   const totalRevenue = confirmedBookings.reduce(
     (sum, b) => sum + b.totalPrice,
     0
@@ -249,10 +256,14 @@ export function AdminDashboardPage() {
                 </div>
                 <div className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl p-5">
                   <div className="text-xs font-semibold text-[#92938D] uppercase">
-                    Confirmed Bookings
+                    Tickets Booked
                   </div>
                   <div className="mt-1.5 text-3xl font-bold text-emerald-300">
-                    {confirmedBookings.length}
+                    {totalTicketsBooked}
+                  </div>
+                  <div className="mt-1 text-xs text-[#92938D]">
+                    across {bookedEventsCount}{' '}
+                    {bookedEventsCount === 1 ? 'event' : 'events'}
                   </div>
                 </div>
                 <div className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl p-5">
