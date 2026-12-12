@@ -12,6 +12,7 @@ describe('AuthService (Unit)', () => {
       findByEmail: jest.fn(),
       findById: jest.fn(),
       create: jest.fn(),
+      updatePassword: jest.fn(),
     };
     authService = new AuthService(mockUserRepo);
   });
@@ -143,6 +144,42 @@ describe('AuthService (Unit)', () => {
           email: 'alice@example.com',
           password: 'wrongpassword',
         })
+      ).rejects.toMatchObject({ statusCode: 401 });
+    });
+  });
+
+  describe('changePassword', () => {
+    it('updates password when currentPassword is valid', async () => {
+      const passwordHash = await bcrypt.hash('oldpass123', 10);
+      mockUserRepo.findById.mockResolvedValue({
+        id: 'user-123',
+        name: 'Alice',
+        email: 'alice@example.com',
+        passwordHash,
+        role: 'admin',
+        createdAt: new Date(),
+      });
+
+      await authService.changePassword('user-123', 'oldpass123', 'newpass456');
+
+      expect(mockUserRepo.updatePassword).toHaveBeenCalledTimes(1);
+      const updatedHash = mockUserRepo.updatePassword.mock.calls[0][1];
+      expect(await bcrypt.compare('newpass456', updatedHash)).toBe(true);
+    });
+
+    it('throws 401 if currentPassword is incorrect', async () => {
+      const passwordHash = await bcrypt.hash('oldpass123', 10);
+      mockUserRepo.findById.mockResolvedValue({
+        id: 'user-123',
+        name: 'Alice',
+        email: 'alice@example.com',
+        passwordHash,
+        role: 'admin',
+        createdAt: new Date(),
+      });
+
+      await expect(
+        authService.changePassword('user-123', 'wrongpass', 'newpass456')
       ).rejects.toMatchObject({ statusCode: 401 });
     });
   });

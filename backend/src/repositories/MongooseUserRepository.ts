@@ -36,4 +36,8 @@ export class MongooseUserRepository implements IUserRepository {
     });
     return toUserRecord(doc);
   }
+
+  async updatePassword(id: string, passwordHash: string): Promise<void> {
+    await UserModel.findByIdAndUpdate(id, { passwordHash });
+  }
 }

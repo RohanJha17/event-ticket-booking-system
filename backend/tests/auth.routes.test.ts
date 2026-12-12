@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { createApp } from '../src/app';
 import { UserModel } from '../src/models/User';
+import { signToken } from '../src/utils/jwt';
 import bcrypt from 'bcryptjs';
 
 jest.mock('../src/models/User');
@@ -82,6 +83,37 @@ describe('Auth API Routes', () => {
 
       expect(res.status).toBe(401);
       expect(res.body.status).toBe('error');
+    });
+  });
+
+  describe('PUT /api/auth/password', () => {
+    it('updates password for authenticated user and returns 200', async () => {
+      const passwordHash = await bcrypt.hash('oldpass123', 10);
+      const token = signToken({
+        userId: 'user-1',
+        email: 'john@example.com',
+        role: 'admin',
+      });
+      (UserModel.findById as jest.Mock).mockResolvedValue({
+        _id: 'user-1',
+        name: 'John Doe',
+        email: 'john@example.com',
+        passwordHash,
+        role: 'admin',
+        createdAt: new Date(),
+      });
+      (UserModel.findByIdAndUpdate as jest.Mock).mockResolvedValue({});
+
+      const res = await request(app)
+        .put('/api/auth/password')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+          currentPassword: 'oldpass123',
+          newPassword: 'newpass456',
+        });
+
+      expect(res.status).toBe(200);
+      expect(res.body.message).toBe('Password updated successfully');
     });
   });
 });

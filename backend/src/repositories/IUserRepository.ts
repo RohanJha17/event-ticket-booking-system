@@ -20,4 +20,5 @@ export interface IUserRepository {
   findByEmail(email: string): Promise<UserRecord | null>;
   findById(id: string): Promise<UserRecord | null>;
   create(data: CreateUserInput): Promise<UserRecord>;
+  updatePassword(id: string, passwordHash: string): Promise<void>;
 }

@@ -104,4 +104,37 @@ export class AuthService {
       token,
     };
   }
+
+  async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string
+  ): Promise<void> {
+    if (!currentPassword || !newPassword) {
+      throw new AppError(
+        'Current password and new password are required',
+        400
+      );
+    }
+
+    if (newPassword.length < 6) {
+      throw new AppError(
+        'New password must be at least 6 characters long',
+        400
+      );
+    }
+
+    const user = await this.userRepository.findById(userId);
+    if (!user) {
+      throw new AppError('User not found', 404);
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
+    if (!isMatch) {
+      throw new AppError('Current password is incorrect', 401);
+    }
+
+    const newHash = await bcrypt.hash(newPassword, 10);
+    await this.userRepository.updatePassword(userId, newHash);
+  }
 }
