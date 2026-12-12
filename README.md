@@ -1,4 +1,4 @@
-# Event Ticket Booking System
+# Tixora — Event Ticket Booking System
 
 A full-stack Event Ticket Booking System built using **Test-Driven Development (TDD)**, clean architecture (SOLID principles), and modern web technologies.
 

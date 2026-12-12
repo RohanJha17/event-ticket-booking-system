@@ -42,17 +42,17 @@ export function MyBookingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-emerald-50/40">
+    <div className="min-h-screen bg-[#0B0D0C]">
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Bookings</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-bold text-[#F7F5EF]">My Bookings</h1>
+          <p className="mt-1 text-sm text-[#92938D]">
             View your ticket reservations and cancel eligible upcoming bookings.
           </p>
         </div>
 
         {error && (
-          <div className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-xl">
+          <div className="bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm px-4 py-3 rounded-xl">
             {error}
           </div>
         )}
@@ -62,16 +62,16 @@ export function MyBookingsPage() {
             {[1, 2].map((n) => (
               <div
                 key={n}
-                className="h-32 bg-white rounded-2xl border border-emerald-100 animate-pulse"
+                className="h-32 bg-[#171A18] rounded-2xl border border-[#2A2D2B] animate-pulse"
               />
             ))}
           </div>
         ) : bookings.length === 0 ? (
-          <div className="bg-white border border-emerald-100 rounded-2xl p-12 text-center">
-            <h3 className="text-lg font-semibold text-slate-800">
+          <div className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl p-12 text-center">
+            <h3 className="text-lg font-semibold text-[#F7F5EF]">
               No bookings yet
             </h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#92938D]">
               Head over to Events to reserve your first ticket!
             </p>
           </div>
@@ -89,31 +89,31 @@ export function MyBookingsPage() {
               return (
                 <div
                   key={b.id}
-                  className="bg-white border border-emerald-100 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
                           b.status === 'confirmed'
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-slate-100 text-slate-600 border border-slate-200'
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-[#2A2D2B] text-[#92938D]'
                         }`}
                       >
                         {b.status}
                       </span>
                       {b.event?.eventCode && (
-                        <span className="text-xs font-mono text-slate-500">
+                        <span className="text-xs font-mono text-[#E8BD59]">
                           {b.event.eventCode}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900">
+                    <h3 className="text-lg font-bold text-[#F7F5EF]">
                       {b.event?.name || `Event #${b.eventId}`}
                     </h3>
                     {b.event && (
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-[#92938D]">
                         {b.event.venue} ·{' '}
                         {new Date(b.event.dateTime).toLocaleString(undefined, {
                           dateStyle: 'medium',
@@ -121,7 +121,7 @@ export function MyBookingsPage() {
                         })}
                       </p>
                     )}
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#92938D]">
                       Booked on{' '}
                       {new Date(b.bookedAt).toLocaleString(undefined, {
                         dateStyle: 'medium',
@@ -132,10 +132,10 @@ export function MyBookingsPage() {
 
                   <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3">
                     <div className="text-right">
-                      <div className="text-lg font-bold text-slate-900">
+                      <div className="text-lg font-bold text-[#E8BD59]">
                         ₹{b.totalPrice}
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-[#92938D]">
                         {b.tickets} {b.tickets === 1 ? 'ticket' : 'tickets'}
                       </div>
                     </div>
@@ -144,7 +144,7 @@ export function MyBookingsPage() {
                       <button
                         disabled={cancellingId === b.id}
                         onClick={() => void handleCancel(b.id)}
-                        className="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition disabled:opacity-50"
+                        className="px-4 py-2 rounded-full border border-rose-500/40 text-rose-300 hover:bg-rose-500/15 text-xs font-semibold transition disabled:opacity-50"
                       >
                         {cancellingId === b.id ? 'Cancelling...' : 'Cancel Booking'}
                       </button>

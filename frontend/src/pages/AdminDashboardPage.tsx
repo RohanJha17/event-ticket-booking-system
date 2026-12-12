@@ -70,12 +70,12 @@ export function AdminDashboardPage() {
   const totalSeats = events.reduce((sum, e) => sum + e.seatsAvailable, 0);
 
   return (
-    <div className="min-h-screen bg-emerald-50/40">
+    <div className="min-h-screen bg-[#0B0D0C]">
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Admin Console</h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <h1 className="text-2xl font-bold text-[#F7F5EF]">Admin Console</h1>
+            <p className="mt-1 text-sm text-[#92938D]">
               Create, update, delete events, and manage seat inventory.
             </p>
           </div>
@@ -84,49 +84,49 @@ export function AdminDashboardPage() {
               setEditingEvent(null);
               setShowFormModal(true);
             }}
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm"
+            className="px-5 py-2.5 rounded-full bg-[#E8BD59] hover:bg-[#F5D477] text-[#0B0D0C] text-sm font-semibold shadow-sm"
           >
             + Add Event
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-white border border-emerald-100 rounded-2xl p-5 shadow-sm">
-            <div className="text-xs font-semibold text-slate-500 uppercase">
+          <div className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl p-5">
+            <div className="text-xs font-semibold text-[#92938D] uppercase">
               Upcoming Events
             </div>
-            <div className="mt-1 text-3xl font-bold text-emerald-950">
+            <div className="mt-1 text-3xl font-bold text-[#F7F5EF]">
               {events.length}
             </div>
           </div>
-          <div className="bg-white border border-emerald-100 rounded-2xl p-5 shadow-sm">
-            <div className="text-xs font-semibold text-slate-500 uppercase">
+          <div className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl p-5">
+            <div className="text-xs font-semibold text-[#92938D] uppercase">
               Total Available Seats
             </div>
-            <div className="mt-1 text-3xl font-bold text-emerald-700">
+            <div className="mt-1 text-3xl font-bold text-[#E8BD59]">
               {totalSeats}
             </div>
           </div>
         </div>
 
         {error && (
-          <div className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-xl">
+          <div className="bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm px-4 py-3 rounded-xl">
             {error}
           </div>
         )}
 
-        <div className="bg-white border border-emerald-100 rounded-2xl shadow-sm overflow-x-auto">
+        <div className="bg-[#171A18] border border-[#2A2D2B] rounded-2xl overflow-x-auto">
           {loading ? (
-            <div className="p-8 text-center text-sm text-slate-500">
+            <div className="p-8 text-center text-sm text-[#92938D]">
               Loading events...
             </div>
           ) : events.length === 0 ? (
-            <div className="p-10 text-center text-sm text-slate-500">
+            <div className="p-10 text-center text-sm text-[#92938D]">
               No upcoming events yet. Click &ldquo;+ Add Event&rdquo; to create one.
             </div>
           ) : (
             <table className="w-full text-left text-sm">
-              <thead className="bg-emerald-50/70 text-emerald-950 text-xs uppercase border-b border-emerald-100">
+              <thead className="bg-[#0B0D0C] text-[#92938D] text-xs uppercase border-b border-[#2A2D2B]">
                 <tr>
                   <th className="px-5 py-3.5">Code</th>
                   <th className="px-5 py-3.5">Event</th>
@@ -137,35 +137,37 @@ export function AdminDashboardPage() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#2A2D2B]">
                 {events.map((evt) => (
-                  <tr key={evt.id} className="hover:bg-emerald-50/30">
-                    <td className="px-5 py-4 font-mono text-xs text-slate-600">
+                  <tr key={evt.id} className="hover:bg-[#0B0D0C]/40">
+                    <td className="px-5 py-4 font-mono text-xs text-[#E8BD59]">
                       {evt.eventCode}
                     </td>
                     <td className="px-5 py-4">
-                      <div className="font-semibold text-slate-900">
+                      <div className="font-semibold text-[#F7F5EF]">
                         {evt.name}
                       </div>
-                      <div className="text-xs text-slate-500">{evt.venue}</div>
+                      <div className="text-xs text-[#92938D]">{evt.venue}</div>
                     </td>
-                    <td className="px-5 py-4 capitalize">{evt.category}</td>
-                    <td className="px-5 py-4 text-xs text-slate-600">
+                    <td className="px-5 py-4 capitalize text-[#F7F5EF]">
+                      {evt.category}
+                    </td>
+                    <td className="px-5 py-4 text-xs text-[#92938D]">
                       {new Date(evt.dateTime).toLocaleString(undefined, {
                         dateStyle: 'medium',
                         timeStyle: 'short',
                       })}
                     </td>
-                    <td className="px-5 py-4 font-semibold">
+                    <td className="px-5 py-4 font-semibold text-[#F7F5EF]">
                       ₹{evt.ticketPrice}
                     </td>
-                    <td className="px-5 py-4 font-semibold text-emerald-700">
+                    <td className="px-5 py-4 font-semibold text-[#E8BD59]">
                       {evt.seatsAvailable}
                     </td>
                     <td className="px-5 py-4 text-right space-x-2 whitespace-nowrap">
                       <button
                         onClick={() => setSeatsEvent(evt)}
-                        className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold"
+                        className="px-3 py-1 rounded-full bg-[#E8BD59]/15 text-[#E8BD59] hover:bg-[#E8BD59]/25 text-xs font-semibold"
                       >
                         + Seats
                       </button>
@@ -174,13 +176,13 @@ export function AdminDashboardPage() {
                           setEditingEvent(evt);
                           setShowFormModal(true);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold"
+                        className="px-3 py-1 rounded-full bg-[#2A2D2B] text-[#F7F5EF] hover:bg-[#3A3E3B] text-xs font-semibold"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => void handleDelete(evt.id)}
-                        className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold"
+                        className="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs font-semibold"
                       >
                         Delete
                       </button>

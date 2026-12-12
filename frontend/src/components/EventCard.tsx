@@ -16,71 +16,80 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   });
 
   return (
-    <div className="bg-white border border-emerald-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-      <div>
+    <div className="group relative overflow-hidden rounded-2xl border border-[#2A2D2B] hover:border-[#E8BD59]/80 bg-[#171A18] p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(232,189,89,0.55) 0%, rgba(232,189,89,0.16) 42%, rgba(23,26,24,0) 85%)',
+        }}
+      />
+      <div className="relative z-10">
         <div className="flex items-center justify-between gap-2">
-          <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#0B0D0C]/70 text-[#E8BD59] border border-[#E8BD59]/30">
             {event.category}
           </span>
-          <span className="text-xs font-mono text-slate-500">
+          <span className="text-xs font-mono text-[#92938D]">
             {event.eventCode}
           </span>
         </div>
 
-        <h3 className="mt-4 text-lg font-bold text-slate-900 leading-snug">
+        <h3 className="mt-4 text-lg font-bold text-[#F7F5EF] leading-snug">
           {event.name}
         </h3>
 
-        <div className="mt-2 space-y-1 text-sm text-slate-600">
-          <p className="flex items-center gap-1.5">
-            <span className="text-emerald-600">📍</span>
-            <span>{event.venue}</span>
-          </p>
-          <p className="flex items-center gap-1.5 text-xs text-slate-500">
-            <span>🗓</span>
-            <span>{formattedDate}</span>
-          </p>
+        <div className="mt-3 text-3xl font-extrabold text-[#F7F5EF]">
+          ₹{event.ticketPrice}
+          <span className="text-xs font-normal text-[#92938D] ml-1.5">
+            / ticket
+          </span>
         </div>
-      </div>
 
-      <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-        <div>
-          <div className="text-xl font-bold text-slate-900">
-            ₹{event.ticketPrice}
-          </div>
-          <div className="mt-1">
+        <ul className="mt-5 pt-4 border-t border-[#2A2D2B]/80 space-y-2.5 text-sm text-[#92938D]">
+          <li className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#E8BD59]/15 text-[#E8BD59] text-xs">
+              ✓
+            </span>
+            <span className="text-[#F7F5EF]/90">{event.venue}</span>
+          </li>
+          <li className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#E8BD59]/15 text-[#E8BD59] text-xs">
+              ✓
+            </span>
+            <span>{formattedDate}</span>
+          </li>
+          <li className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#E8BD59]/15 text-[#E8BD59] text-xs">
+              ✓
+            </span>
             {isPast ? (
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">
-                Event Started
-              </span>
+              <span className="text-[#92938D]">Event already started</span>
             ) : isSoldOut ? (
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700">
-                Sold Out
-              </span>
+              <span className="text-rose-300 font-medium">Sold Out</span>
             ) : event.seatsAvailable < 10 ? (
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">
-                Only {event.seatsAvailable} left
+              <span className="text-[#F5D477] font-medium">
+                Only {event.seatsAvailable} seats left
               </span>
             ) : (
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
-                {event.seatsAvailable} seats left
+              <span className="text-emerald-300 font-medium">
+                {event.seatsAvailable} seats available
               </span>
             )}
-          </div>
-        </div>
-
-        <button
-          disabled={isDisabled}
-          onClick={() => onBookClick(event)}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
-            isDisabled
-              ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-              : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
-          }`}
-        >
-          {isPast ? 'Started' : isSoldOut ? 'Sold Out' : 'Book'}
-        </button>
+          </li>
+        </ul>
       </div>
+
+      <button
+        disabled={isDisabled}
+        onClick={() => onBookClick(event)}
+        className={`relative z-10 mt-6 w-full py-2.5 rounded-full text-sm font-semibold transition ${
+          isDisabled
+            ? 'bg-[#2A2D2B] text-[#92938D] cursor-not-allowed opacity-60'
+            : 'bg-gradient-to-r from-[#E8BD59] to-[#F5D477] hover:brightness-105 text-[#0B0D0C] shadow-md'
+        }`}
+      >
+        {isPast ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book Tickets'}
+      </button>
     </div>
   );
 }

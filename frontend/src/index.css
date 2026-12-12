@@ -5,7 +5,9 @@
 @layer base {
   body {
     font-family: 'Inter', system-ui, sans-serif;
-    @apply text-slate-900 antialiased;
+    background-color: #0b0d0c;
+    color: #f7f5ef;
+    @apply antialiased;
   }
 
   h1,

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { TixoraLogo } from './TixoraLogo';
 
 export function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -17,22 +18,18 @@ export function Navbar() {
 
   const navLinkClass = (path: string) =>
     location.pathname === path
-      ? 'text-emerald-300 font-semibold border-b-2 border-emerald-400 pb-0.5'
-      : 'text-emerald-100/85 hover:text-white transition';
+      ? 'px-3.5 py-1.5 rounded-full bg-[#E8BD59] text-[#0B0D0C] font-semibold transition'
+      : 'px-3.5 py-1.5 rounded-full text-[#92938D] hover:text-[#F7F5EF] transition';
 
   return (
-    <nav className="bg-emerald-950 text-white border-b border-emerald-900 sticky top-0 z-40">
+    <nav className="bg-[#0B0D0C]/95 backdrop-blur border-b border-[#2A2D2B] sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-8">
-          <Link
-            to="/events"
-            className="text-xl font-bold tracking-tight text-emerald-400 flex items-center gap-2"
-          >
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400" />
-            EventBook
+        <div className="flex items-center gap-24">
+          <Link to="/events" className="flex items-center -ml-5">
+            <TixoraLogo size="sm" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-6 text-sm">
+          <div className="hidden md:flex items-center gap-2 bg-[#171A18] border border-[#2A2D2B] rounded-full p-1 text-xs">
             <Link to="/events" className={navLinkClass('/events')}>
               Events
             </Link>
@@ -47,17 +44,17 @@ export function Navbar() {
           </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
-          <div className="text-xs bg-emerald-900/80 border border-emerald-800 px-3 py-1.5 rounded-full text-emerald-100">
+        <div className="hidden md:flex items-center gap-3">
+          <div className="text-xs bg-[#171A18] border border-[#2A2D2B] px-3.5 py-1.5 rounded-full text-[#F7F5EF]">
             <span className="font-medium">{user?.name}</span>
-            <span className="mx-1.5 text-emerald-500">·</span>
-            <span className="uppercase tracking-wider text-emerald-300 font-semibold">
+            <span className="mx-1.5 text-[#92938D]">·</span>
+            <span className="uppercase tracking-wider text-[#E8BD59] font-semibold">
               {user?.role}
             </span>
           </div>
           <button
             onClick={handleLogout}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-50 transition"
+            className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#171A18] hover:bg-[#2A2D2B] border border-[#2A2D2B] text-[#F7F5EF] transition"
           >
             Logout
           </button>
@@ -65,7 +62,7 @@ export function Navbar() {
 
         <button
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-lg text-emerald-200 hover:bg-emerald-900"
+          className="md:hidden p-2 rounded-lg text-[#E8BD59] hover:bg-[#171A18]"
           aria-label="Toggle Menu"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,18 +77,18 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden px-4 pb-4 space-y-2 border-t border-emerald-900 pt-3 text-sm">
+        <div className="md:hidden px-4 pb-4 space-y-2 border-t border-[#2A2D2B] pt-3 text-sm bg-[#0B0D0C]">
           <Link
             to="/events"
             onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-emerald-100 hover:text-white"
+            className="block py-1.5 text-[#F7F5EF] hover:text-[#E8BD59]"
           >
             Events
           </Link>
           <Link
             to="/bookings"
             onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-emerald-100 hover:text-white"
+            className="block py-1.5 text-[#F7F5EF] hover:text-[#E8BD59]"
           >
             My Bookings
           </Link>
@@ -99,18 +96,18 @@ export function Navbar() {
             <Link
               to="/admin"
               onClick={() => setMenuOpen(false)}
-              className="block py-1.5 text-emerald-300 font-medium"
+              className="block py-1.5 text-[#E8BD59] font-medium"
             >
               Admin Console
             </Link>
           )}
-          <div className="pt-2 border-t border-emerald-900 flex items-center justify-between">
-            <span className="text-xs text-emerald-200">
+          <div className="pt-2 border-t border-[#2A2D2B] flex items-center justify-between">
+            <span className="text-xs text-[#92938D]">
               {user?.name} ({user?.role})
             </span>
             <button
               onClick={handleLogout}
-              className="px-3 py-1 rounded-md bg-emerald-800 text-xs font-medium"
+              className="px-3 py-1 rounded-full bg-[#171A18] border border-[#2A2D2B] text-xs font-medium text-[#F7F5EF]"
             >
               Logout
             </button>
