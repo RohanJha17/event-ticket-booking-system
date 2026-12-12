@@ -47,3 +47,19 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #e8bd59;
 }
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(232, 189, 89, 0.9));
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 2px rgba(232, 189, 89, 0.25));
+  }
+}
+
+.sparkle-glow {
+  animation: sparklePulse 1.8s ease-in-out infinite;
+}

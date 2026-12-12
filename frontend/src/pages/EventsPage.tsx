@@ -129,21 +129,41 @@ export function EventsPage() {
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8BD59]/10 border border-[#E8BD59]/30 text-[#E8BD59] text-xs font-semibold">
-                Live Experiences · Instant Confirmation
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B0D0C]/80 border border-[#E8BD59]/30 text-[#E8BD59] text-[10px] font-mono uppercase tracking-[0.14em]">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="w-3.5 h-3.5 text-[#E8BD59] sparkle-glow"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="19" cy="5" r="1.2" fill="currentColor" />
+                  <circle cx="5" cy="19" r="1.2" fill="currentColor" />
+                </svg>
+                <span>Live Experiences · Instant Confirmation</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F7F5EF] leading-[1.12]">
-                Your Ultimate Event{' '}
+                Your Front Row{' '}
                 <span className="block mt-1">
-                  Book to <span className="text-[#E8BD59]">Enjoy</span>
+                  To Every{' '}
+                  <span
+                    className="text-[#E8BD59] text-4xl sm:text-6xl font-bold tracking-normal ml-1"
+                    style={{ fontFamily: "'Dancing Script', cursive" }}
+                  >
+                    Spotlight
+                  </span>
                 </span>
               </h1>
 
               <p className="text-sm sm:text-base text-[#92938D] max-w-xl leading-relaxed">
-                Explore curated concerts, conferences, sports, and theatre
-                shows. Discover unforgettable experiences and secure your
-                tickets today with confidence.
+                Discover handpicked concerts, conferences, sports, and theatre
+                shows. Reserve your seats instantly with flexible cancellation.
               </p>
 
               {/* Pill Search Bar */}

@@ -10,6 +10,14 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   const isSoldOut = event.seatsAvailable <= 0;
   const isDisabled = isPast || isSoldOut;
 
+  const totalSeats = event.totalSeats ?? event.seatsAvailable;
+  const bookedPercent =
+    totalSeats > 0
+      ? ((totalSeats - event.seatsAvailable) / totalSeats) * 100
+      : 0;
+  const isFewSeatsLeft =
+    !isPast && !isSoldOut && (bookedPercent >= 90 || event.seatsAvailable < 10);
+
   const formattedDate = new Date(event.dateTime).toLocaleString(undefined, {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -45,6 +53,13 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
           </span>
         </div>
 
+        {isFewSeatsLeft && (
+          <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-[#F5D477] text-[11px] font-semibold">
+            <span>🔥</span>
+            <span>Only a few seats available!</span>
+          </div>
+        )}
+
         <ul className="mt-5 pt-4 border-t border-[#2A2D2B]/80 space-y-2.5 text-sm text-[#92938D]">
           <li className="flex items-center gap-2.5">
             <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#E8BD59]/15 text-[#E8BD59] text-xs">
@@ -66,7 +81,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
               <span className="text-[#92938D]">Event already started</span>
             ) : isSoldOut ? (
               <span className="text-rose-300 font-medium">Sold Out</span>
-            ) : event.seatsAvailable < 10 ? (
+            ) : isFewSeatsLeft ? (
               <span className="text-[#F5D477] font-medium">
                 Only {event.seatsAvailable} seats left
               </span>

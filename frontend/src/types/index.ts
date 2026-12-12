@@ -21,6 +21,7 @@ export interface EventItem {
   dateTime: string;
   ticketPrice: number;
   seatsAvailable: number;
+  totalSeats?: number;
   createdAt?: string;
 }
 
