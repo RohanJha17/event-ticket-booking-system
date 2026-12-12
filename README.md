@@ -7,6 +7,7 @@ A full-stack **Event Ticket Booking System** built with **Test-Driven Developmen
 ## Features
 
 ### User Experience
+- **Public Landing & Seamless Auth Flow:** Anyone visiting `/` can explore upcoming events, search/filter, and view FAQs immediately; clicking **"Book Tickets"** prompts guests to sign in or register.
 - **Authentication:** Secure user registration and login with `bcryptjs` password hashing, JWT tokens, and password update support (`PUT /api/auth/password`).
 - **Upcoming Events Dashboard:** Browse all upcoming events with real-time seat counts and a **"🔥 Only a few seats available!"** alert when $\ge 90\%$ of seats are booked (or $< 10$ seats remain).
 - **Search & Multi-Filter:** Case-insensitive search by event name or venue, plus filters for category (`concert`, `conference`, `sports`, `theatre`), price range, and date range.
@@ -77,6 +78,8 @@ event-ticket-booking-system/
 | `POST` | `/api/auth/register` | Public | Register a new user (`user` or `admin`) |
 | `POST` | `/api/auth/login` | Public | Authenticate user and return JWT |
 | `PUT` | `/api/auth/password` | Authenticated | Update logged-in user's password |
+| `GET` | `/api/public/events` | Public | Public upcoming events showcase for landing page |
+| `GET` | `/api/public/events/search` | Public | Public search/filter for landing page |
 | `GET` | `/api/events` | Authenticated | List all upcoming events |
 | `GET` | `/api/events/search` | Authenticated | Search by name, venue, category, date/price range |
 | `POST` | `/api/events` | Admin only | Create a new event |
