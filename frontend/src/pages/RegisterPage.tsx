@@ -4,6 +4,7 @@ import { registerUser } from '../api/authApi';
 import { useAuth } from '../context/AuthContext';
 import { UserRole } from '../types';
 import { TixoraLogo } from '../components/TixoraLogo';
+import { CustomSelect } from '../components/CustomSelect';
 
 export function RegisterPage() {
   const { setAuth } = useAuth();
@@ -23,7 +24,7 @@ export function RegisterPage() {
     try {
       const data = await registerUser({ name, email, password, role });
       setAuth(data.user, data.token);
-      navigate('/events');
+      navigate(data.user.role === 'admin' ? '/admin' : '/events');
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data
@@ -99,14 +100,14 @@ export function RegisterPage() {
             <label className="block text-xs font-semibold text-[#92938D] mb-1">
               Account Role
             </label>
-            <select
+            <CustomSelect
               value={role}
-              onChange={(e) => setRole(e.target.value as UserRole)}
-              className={inputClass}
-            >
-              <option value="user">Attendee (User)</option>
-              <option value="admin">Event Organizer (Admin)</option>
-            </select>
+              onChange={(val) => setRole(val as UserRole)}
+              options={[
+                { value: 'user', label: 'Attendee (User)' },
+                { value: 'admin', label: 'Event Organizer (Admin)' },
+              ]}
+            />
           </div>
 
           {error && (

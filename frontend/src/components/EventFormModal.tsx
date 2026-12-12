@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { EventItem } from '../types';
+import { CustomSelect } from './CustomSelect';
 
 interface EventFormModalProps {
   initialEvent?: EventItem | null;
@@ -109,16 +110,16 @@ export function EventFormModal({
               <label className="block text-xs font-semibold text-[#92938D] mb-1">
                 Category
               </label>
-              <select
+              <CustomSelect
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className={inputClass}
-              >
-                <option value="concert">Concert</option>
-                <option value="conference">Conference</option>
-                <option value="sports">Sports</option>
-                <option value="theatre">Theatre</option>
-              </select>
+                onChange={setCategory}
+                options={[
+                  { value: 'concert', label: 'Concert' },
+                  { value: 'conference', label: 'Conference' },
+                  { value: 'sports', label: 'Sports' },
+                  { value: 'theatre', label: 'Theatre' },
+                ]}
+              />
             </div>
           </div>
 

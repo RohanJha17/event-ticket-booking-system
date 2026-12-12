@@ -27,6 +27,11 @@ export interface EventItem {
 export interface BookingItem {
   id: string;
   userId: string;
+  user?: {
+    id: string;
+    name: string;
+    email: string;
+  };
   eventId: string;
   event?: {
     id: string;

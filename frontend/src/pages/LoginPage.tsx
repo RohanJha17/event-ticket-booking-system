@@ -20,7 +20,7 @@ export function LoginPage() {
     try {
       const data = await loginUser({ email, password });
       setAuth(data.user, data.token);
-      navigate('/events');
+      navigate(data.user.role === 'admin' ? '/admin' : '/events');
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data

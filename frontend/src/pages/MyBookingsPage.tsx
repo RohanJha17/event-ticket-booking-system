@@ -42,8 +42,8 @@ export function MyBookingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0D0C]">
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="min-h-screen bg-[#0B0D0C] flex flex-col">
+      <main className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6 flex-1">
         <div>
           <h1 className="text-2xl font-bold text-[#F7F5EF]">My Bookings</h1>
           <p className="mt-1 text-sm text-[#92938D]">
@@ -156,6 +156,9 @@ export function MyBookingsPage() {
           </div>
         )}
       </main>
+      <footer className="border-t border-[#2A2D2B] py-6 text-center text-xs text-[#92938D]">
+        © {new Date().getFullYear()} Tixora — Event Ticket Booking System
+      </footer>
     </div>
   );
 }

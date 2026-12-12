@@ -415,26 +415,17 @@ export function EventsPage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="group relative overflow-hidden bg-[#171A18] border border-[#2A2D2B] hover:border-[#E8BD59]/70 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1"
+                className="bg-[#171A18] border border-[#2A2D2B] hover:border-[#E8BD59] rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5"
               >
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(232,189,89,0.55) 0%, rgba(232,189,89,0.16) 42%, rgba(23,26,24,0) 85%)',
-                  }}
-                />
-                <div className="relative z-10">
-                  <span className="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#E8BD59]/15 group-hover:bg-[#0B0D0C]/80 text-[#E8BD59] border border-[#E8BD59]/30 transition-colors">
-                    Step {item.step}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-[#F7F5EF]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#92938D] group-hover:text-[#F7F5EF]/85 leading-relaxed transition-colors">
-                    {item.desc}
-                  </p>
-                </div>
+                <span className="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#E8BD59]/15 text-[#E8BD59] border border-[#E8BD59]/30">
+                  Step {item.step}
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-[#F7F5EF]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-[#92938D] leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>

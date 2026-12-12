@@ -19,6 +19,11 @@ export async function fetchMyBookings(): Promise<BookingItem[]> {
   return data.bookings;
 }
 
+export async function fetchAllBookings(): Promise<BookingItem[]> {
+  const { data } = await apiClient.get<{ bookings: BookingItem[] }>('/bookings');
+  return data.bookings;
+}
+
 export async function cancelBooking(bookingId: string): Promise<BookingItem> {
   const { data } = await apiClient.post<{ booking: BookingItem }>(
     `/bookings/${bookingId}/cancel`
